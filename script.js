@@ -2,7 +2,7 @@
 const SECOES = ["Comando GOT", "Sub-comando", "Coordenador", "Supervisor", "Supervisor Adm.", "Instrutor", "Operador Especial", "Operador", "Probatório", "Estagiário"];
 const PATENTES = ["Comando Geral", "Coronel", "Ten-Coronel", "Major", "Capitão", "1º Tenente", "2º Tenente", "Subtenente", "1º Sargento", "2º Sargento", "3º Sargento", "Cabo", "Soldado", "Recruta"];
 const STATUS = ["Ativo", "Inativo", "Suspenso", "Exonerado"];
-const ESP = { "I.C": "Instrutor de Curso", "DRO": "Drone", "NEG": "Negociador", "GRA": "Helicóptero" };
+const ESP = { "I.C": "Instrutor de Curso", "NEG": "Negociador", "GRA": "Helicóptero" };
 const TABS = ["Registro", "Badges", "Legenda"];
 const BADGE_MIN = 700, BADGE_MAX = 799;
 
@@ -74,7 +74,11 @@ async function load() {
   if (token && !me) {
     try { await entrar(token); } catch { sair(); }
   }
-  try { db = await lerDados(); }
+  try {
+    db = await lerDados();
+    // categorias removidas somem também dos cadastros antigos
+    db.mem.forEach(m => m.esp = (m.esp || []).filter(e => e !== "DRO"));
+  }
   catch { toast("Não foi possível carregar os dados.", true); }
   render();
 }
