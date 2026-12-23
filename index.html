@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080a">
+<title>GOT · Cidade Alta RP</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="brand">
+    <img src="logo.png" alt="" width="48" height="48">
+    <div><strong>GOT</strong><span>Cidade Alta RP</span></div>
+  </div>
+  <nav id="nav"></nav>
+  <div id="auth"></div>
+</header>
+
+<section class="hero">
+  <div class="emblem" id="moeda" role="img" aria-label="Brasão 3D do GOT Cidade Alta" title="Clique para girar"><div class="disco"></div></div>
+  <div>
+    <h1>Grupamento de<br>Operações Táticas</h1>
+    <p>Efetivo, badges e hierarquia do grupamento.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<main id="m"></main>
+
+<footer>
+  <div class="tools">
+    <button class="btn ghost" id="expJson">Exportar JSON</button>
+    <button class="btn ghost" id="expCsv">Exportar CSV</button>
+    <label class="btn ghost adm hide">Importar JSON<input type="file" id="impFile" hidden accept=".json"></label>
+  </div>
+  <span>GOT · Operações Táticas</span>
+</footer>
+
+<dialog id="dlg"><form method="dialog" id="f"></form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="particles.js"></script>
+<script src="logo3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
