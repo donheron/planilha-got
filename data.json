@@ -1,3 +1,20 @@
 {
- "mem": []
+ "mem": [
+  {
+   "id": "513",
+   "badge": 700,
+   "patente": "3º Sargento",
+   "nome": "Don Nekros SeteBelo",
+   "secao": "Comando GOT",
+   "status": "Ativo",
+   "data": "2026-12-23",
+   "adv": 0,
+   "esp": [
+    "I.C",
+    "DRO",
+    "NEG",
+    "GRA"
+   ]
+  }
+ ]
 }
